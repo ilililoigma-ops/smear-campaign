@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Smear campaign</title>
-<meta name="claude:search" content="A first-person 3D browser game about smearing poop on everything. Walk around spotless rooms wearing a rubber glove, smear, throw and hose realistic wet poop over the furniture, earn cash and buy upgrades. Seven rooms, from a bathroom to a wedding and a space station, with jobs, power-ups and a janitor who mops it up. Plays with mouse and keyboard, on phones with touch controls, and in a VR mode. A silly gross-out painting and coverage game, like a cleaning simulator in reverse.">
+<meta name="claude:search" content="A first-person 3D browser game about smearing poop on everything. Walk around spotless rooms wearing a rubber glove, smear, throw and hose realistic wet poop over the furniture, pee in puddles, earn cash and buy upgrades. Seven rooms, from a bathroom to a wedding and a space station, with jobs, power-ups and a janitor who mops it up. Plays with mouse and keyboard, on phones with touch controls, and in a VR mode. A silly gross-out painting and coverage game, like a cleaning simulator in reverse.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 :root{color-scheme:light;--ink:#3a2010;--brown:#5a3316;--tile:#fbfaf6;--line:#e3ddd0;--blue:#0a63c9;--yolk:#ffd23f}
@@ -47,7 +47,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 #touch{display:none}
 .touch #touch{display:block}.touch #keys{display:none}
 #touch>*{position:absolute;pointer-events:auto;touch-action:none}
-#touch{--b:calc(150px + env(safe-area-inset-bottom));--r:calc(18px + env(safe-area-inset-right));--l:calc(20px + env(safe-area-inset-left))}
+#touch{--b:calc(186px + env(safe-area-inset-bottom));--r:calc(18px + env(safe-area-inset-right));--l:calc(20px + env(safe-area-inset-left))}
 #touch #stick{left:var(--l);bottom:var(--b);width:120px;height:120px;border-radius:50%;background:#fff6;border:2px solid #fffb;pointer-events:none}
 #stick i{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:var(--tile)}
 #touch button{background:var(--tile);border-radius:50%;padding:0;font-size:14px;width:64px;height:64px;box-shadow:0 3px 12px #2a150040}
@@ -55,6 +55,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 #touch #tS{right:var(--r);bottom:var(--b);width:96px;height:96px;background:var(--brown);color:#fff;font-size:17px}
 #tT{right:calc(var(--r) + 104px);bottom:calc(var(--b) - 6px)}#tB{right:calc(var(--r) + 88px);bottom:calc(var(--b) + 72px)}
 #tR{right:calc(var(--r) + 14px);bottom:calc(var(--b) + 106px)}#tJ{right:calc(var(--r) + 14px);bottom:calc(var(--b) + 178px)}
+#touch #tP{right:calc(var(--r) + 160px);bottom:calc(var(--b) + 58px);background:var(--yolk)}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 #unvr{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);font-size:14px;padding:4px 14px;opacity:.85}
 #title{position:fixed;left:0;right:0;bottom:0;padding:22px max(5vw,20px) max(26px,env(safe-area-inset-bottom));background:var(--tile);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px}
@@ -101,9 +102,9 @@ small{font-weight:600;font-size:14px;color:inherit;opacity:.85}
   <div id="rush" class="big"></div>
   <div id="cross"></div>
   <div id="toasts" aria-live="polite"></div>
-  <div id="keys"><b>WASD</b>walk<br><b>Click</b>smear<br><b>R-click</b>throw a turd<br><b>Hold R</b>squat to refill<br><b>Space</b>jump<br><b>1 to 4</b>tools<br><b>E</b>upgrades<br><b>V</b>VR mode</div>
-  <div id="low"><div id="tools"></div><div id="gut" class="plate"><span><b>Bowels</b><b id="gtxt"></b></span><div class="bar"><i id="gbar"></i></div></div></div>
-  <div id="touch"><div id="stick"><i></i></div><button id="tS">Smear</button><button id="tT">Throw</button><button id="tR">Squat</button><button id="tB">Shop</button><button id="tJ">Jump</button></div>
+  <div id="keys"><b>WASD</b>walk<br><b>Click</b>smear<br><b>Hold Q</b>pee<br><b>R-click</b>throw a turd<br><b>Hold R</b>squat to refill<br><b>Space</b>jump<br><b>1 to 4</b>tools<br><b>E</b>upgrades<br><b>V</b>VR mode</div>
+  <div id="low"><div id="tools"></div><div id="gut" class="plate"><span><b>Bowels</b><b id="gtxt"></b></span><div class="bar"><i id="gbar"></i></div><span style="margin-top:4px"><b>Bladder</b><b id="ptxt"></b></span><div class="bar"><i id="pbar" style="background:#e9b400"></i></div></div></div>
+  <div id="touch"><div id="stick"><i></i></div><button id="tS">Smear</button><button id="tT">Throw</button><button id="tP">Pee</button><button id="tR">Squat</button><button id="tB">Shop</button><button id="tJ">Jump</button></div>
 </div>
 
 <button id="unvr" class="plate" hidden>Exit VR</button>
@@ -4455,11 +4456,12 @@ const UPS=[
  {id:'spr',name:'Sprinkler toilet',txt:'New tool: throw one down and it sprays all round.',max:4,cost:780,g:1.9},
  {id:'jump',name:'Rocket farts',txt:'Press jump again in the air to blast upwards.',max:3,cost:240,g:2},
  {id:'chilli',name:'Extra chilli',txt:'Burritos last 4 seconds longer and turn up sooner.',max:4,cost:180,g:1.8},
+ {id:'pee',name:'Big bladder',txt:'Pee for longer, further and wider.',max:6,cost:45,g:1.65},
  {id:'gold',name:'Gold leaf supper',txt:'Your poop glitters. Doubles all earnings.',max:1,cost:3500,g:1}];
 const lv=id=>S.up[id]||0, price=u=>Math.round(u.cost*u.g**lv(u.id)/5)*5;
 let rush=0;
 const st={R:()=>(.115+.034*lv('size'))*(rush>0?1.7:1),cap:()=>5*1.42**lv('cap'),regen:()=>.35*1.4**lv('regen'),reach:()=>2.3+.75*lv('reach'),
- splat:()=>.3+.07*lv('throw'),speed:()=>8+1.3*lv('throw'),mult:()=>(1+.25*lv('cash'))*(1+.15*lv('corn'))*(lv('gold')?2:1)*(1+.5*(S.medal||0))};
+ splat:()=>.3+.07*lv('throw'),speed:()=>8+1.3*lv('throw'),blad:()=>6*1.35**lv('pee'),mult:()=>(1+.25*lv('cash'))*(1+.15*lv('corn'))*(lv('gold')?2:1)*(1+.5*(S.medal||0))};
 
 /* ───────── renderer ───────── */
 const cv=$('c'), R3=new THREE.WebGLRenderer({canvas:cv,antialias:!boot.low,powerPreference:'high-performance'});
@@ -4497,12 +4499,12 @@ const noiseTex=(()=>{const n=64,D=new Uint8Array(n**3*4),h=(x,y,z,s)=>{let a=Mat
 /* ───────── the poop atlas: one height map shared by every surface ───────── */
 const AT=min(boot.low?1024:isTouch||headset||(navigator.deviceMemory||8)<=4?2048:4096,R3.capabilities.maxTextureSize), CS=512;
 const gl=R3.getContext(),halfOK=!!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'));
-const atlas=new THREE.WebGLRenderTarget(AT,AT,{type:halfOK?THREE.HalfFloatType:THREE.UnsignedByteType,format:THREE.RGFormat,depthBuffer:false,generateMipmaps:false});
+const atlas=new THREE.WebGLRenderTarget(AT,AT,{type:halfOK?THREE.HalfFloatType:THREE.UnsignedByteType,depthBuffer:false,generateMipmaps:false});
 const U={uAt:{value:atlas.texture},uN3:{value:noiseTex},uRes:{value:AT},uCorn:{value:0},uGold:{value:0}};
 const POOP_V='attribute vec2 aUv;attribute vec4 aRect;varying vec2 vAt;varying vec4 vRect;varying vec3 vLp;\n';
 const POOP_F=`uniform sampler2D uAt;uniform highp sampler3D uN3;uniform float uRes,uCorn,uGold;varying vec2 vAt;varying vec4 vRect;varying vec3 vLp;
-vec2 tap(vec2 p){vec2 e=vec2(.5/uRes);return textureLod(uAt,clamp(p,vRect.xy+e,vRect.zw-e),0.).rg;}
-vec2 smoothTap(vec2 uv){ // bicubic, so thick smears have soft rounded edges
+vec3 tap(vec2 p){vec2 e=vec2(.5/uRes);return textureLod(uAt,clamp(p,vRect.xy+e,vRect.zw-e),0.).rgb;}
+vec3 smoothTap(vec2 uv){ // bicubic, so thick smears have soft rounded edges
  vec2 p=uv*uRes-.5,f=fract(p);p-=f;vec2 g=1.-f,w0=g*g*g/6.,w1=(4.-6.*f*f+3.*f*f*f)/6.,w3=f*f*f/6.,w2=1.-w0-w1-w3;
  vec2 s0=w0+w1,s1=w2+w3,a=(p-.5+w1/s0)/uRes,b=(p+1.5+w3/s1)/uRes;
  return (tap(a)*s0.x+tap(vec2(b.x,a.y))*s1.x)*s0.y+(tap(vec2(a.x,b.y))*s0.x+tap(b)*s1.x)*s1.y;}
@@ -4523,7 +4525,14 @@ const POOP_M=`{
 #ifdef TURD
  vec2 raw=vec2(1.,.5);
 #else
- vec2 raw=smoothTap(vAt);
+ vec3 raw3=smoothTap(vAt);vec2 raw=raw3.rg;
+ float wet=smoothstep(.1,.34,raw3.b+(textureLod(uN3,vLp*4.,0.).r-.5)*.12*step(.02,raw3.b));vec2 dW=clamp(vec2(dFdx(wet),dFdy(wet))*.0022,-.02,.02);
+ if(wet>.001){ // a glossy yellow film with a raised rim
+  float deep=smoothstep(.3,1.,raw3.b);
+  diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*mix(vec3(1.,.82,.18),vec3(.98,.66,.04),deep)+vec3(.05,.034,0.)*deep,wet*.92);
+  roughnessFactor=mix(roughnessFactor,.045,wet);metalnessFactor*=1.-wet*.35;
+  vec3 a1=cross(sy,normal),a2=cross(normal,sx);float dd=dot(sx,a1)*faceDirection;vec3 wn=normalize(abs(dd)*normal-sign(dd)*(dW.x*a1+dW.y*a2));if(wn==wn)normal=wn;
+ }
 #endif
  if(raw.r>.004){
   float h=pileH(vAt,vLp),n1=textureLod(uN3,T1*vLp*1.7+.1,0.).r,n2=textureLod(uN3,T2*vLp*11.+vLp.zxy*2.3,0.).r,n3=textureLod(uN3,vLp*vec3(37.,31.,43.),0.).r;
@@ -4592,6 +4601,7 @@ void main(){vec3 ab=B-A;float L=length(ab),t=L>1e-5?clamp(dot(P-A,ab)/(L*L),0.,1
   float dr=n3(P*34./(.4+R*3.)+seed*3.);float da=smoothstep(.72+.1*d,.79+.1*d,dr)*(1.-smoothstep(1.3,1.8,d));
   if(da>a){a=da;h=.5;}
  }else if(mode<2.5){a=(1.-smoothstep(.85,1.,d))*.9;h=0.; // wipe
+ }else if(mode>3.5){a=1.-smoothstep(.6,1.,d+(n3(P*14.+seed)-.5)*.5);if(a<.02)discard;gl_FragColor=vec4(0.,0.,a*load,0.);return; // pee
  }else{a=1.-smoothstep(.55,1.,d+(n3(P*60.)-.5)*.3);h=.62*sqrt(max(0.,1.-d*d*.7));if(a<.05)discard;} // drip
  gl_FragColor=vec4(h,tint,0.,a);}`});
 const pScene=new THREE.Scene(), pMesh=new THREE.Mesh(new THREE.BufferGeometry(),pm), dummy=new THREE.Camera();
@@ -4600,7 +4610,8 @@ const queue=[],bs=new THREE.Sphere();
 const stamp=(mode,A,B,N,R,o={})=>queue.push({mode,A:A.clone(),B:B.clone(),N:N.clone(),R,seed:o.seed??rnd(50),run:o.run||0,load:o.load??1,skip:o.skip,floorOnly:o.floorOnly});
 function flush(){if(queue.length)flat(paint)}
 function paint(){const old=R3.getRenderTarget(),ac=R3.autoClear,u=pm.uniforms,mid=V();R3.autoClear=false;R3.setRenderTarget(atlas);
- for(const s of queue){for(const k of['R','mode','seed','run','load'])u[k].value=s[k];u.A.value=s.A;u.B.value=s.B;u.N.value=s.N;
+ for(const s of queue){const pee=s.mode===4;pm.blending=pee?THREE.CustomBlending:THREE.NormalBlending;pm.blendEquation=pee?THREE.MaxEquation:THREE.AddEquation; // pee never covers poop
+  for(const k of['R','mode','seed','run','load'])u[k].value=s[k];u.A.value=s.A;u.B.value=s.B;u.N.value=s.N;
   mid.addVectors(s.A,s.B).multiplyScalar(.5);const r=s.A.distanceTo(s.B)/2+s.R*2;
   for(const m of paintable){if(m.userData.obj===s.skip||s.floorOnly&&!m.userData.obj.floor)continue;
    bs.copy(m.geometry.boundingSphere).applyMatrix4(m.matrixWorld);if(bs.center.distanceTo(mid)>bs.radius+r)continue;
@@ -4843,7 +4854,7 @@ function pack(){const C=[];for(const m of paintable){const g=m.geometry;g.setAtt
 /* ───────── coverage: shrink the atlas on the GPU, count it on the CPU ───────── */
 const cRT=new THREE.WebGLRenderTarget(CS,CS,{depthBuffer:false,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});
 const idMat=new THREE.ShaderMaterial({uniforms:{id:{value:0}},side:THREE.DoubleSide,depthTest:false,vertexShader:'attribute vec2 aUv;void main(){gl_Position=vec4(aUv*2.-1.,0.,1.);}',fragmentShader:'uniform float id;void main(){gl_FragColor=vec4(id/255.,0.,0.,1.);}'});
-const dsMat=new THREE.ShaderMaterial({uniforms:{t:{value:atlas.texture}},depthTest:false,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`uniform sampler2D t;varying vec2 v;void main(){float e=.25/${CS}.,s=0.;for(int i=0;i<4;i++)s+=step(.05,texture2D(t,v+vec2(i%2==0?-e:e,i<2?-e:e)).r);gl_FragColor=vec4(step(1.5,s));}`});
+const dsMat=new THREE.ShaderMaterial({uniforms:{t:{value:atlas.texture}},depthTest:false,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`uniform sampler2D t;varying vec2 v;void main(){float e=.25/${CS}.,s=0.;for(int i=0;i<4;i++){vec3 c=texture2D(t,v+vec2(i%2==0?-e:e,i<2?-e:e)).rgb;s+=step(.05,max(c.r,c.b*.35));}gl_FragColor=vec4(step(1.5,s));}`});
 const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),dsMat);quad.frustumCulled=false;const qScene=new THREE.Scene();qScene.add(quad);
 let ids=new Uint8Array(CS*CS*4),px=new Uint8Array(CS*CS*4),reading=false,gen=0,filth=0,total=1;
 function clearTo(rt){flat(()=>{R3.setRenderTarget(rt);R3.setClearColor(0,0);R3.clear()})}
@@ -4931,10 +4942,10 @@ function pickups(dt,t){burT-=dt;if(burT<0){burT=48-6*lv('chilli');if(!picks.some
  for(let i=picks.length;i--;){const p=picks[i];p.g.rotation.y+=dt*2;p.g.position.y=p.y+sin(t*2+i)*.05;const near=hypot(p.g.position.x-P.x,p.g.position.z-P.z)<.6||shots.some(s=>s.m.position.distanceTo(p.g.position)<.25);if(!near)continue;level.remove(p.g);picks.splice(i,1);ding(1);
   if(p.kind==='roll'){room.stat.rolls++;const c=Math.round(40*room.pay*st.mult());S.cash+=c;toast(`Golden loo roll ${room.stat.rolls} of 3! +$${c}`)}else{rush=10+4*lv('chilli');fart(1.2,.8);toast('Burrito rush! Endless poop!')}}
  for(let i=sprs.length;i--;){const s=sprs[i];s.t-=dt;s.m.rotation.y+=dt*5;s.e+=dt;while(s.e>.035){s.e-=.035;const a=s.m.rotation.y+rnd(.3,-.3)+(random()<.5?PI:0),u=rnd(5.2,2);bit(s.m.position.clone().add(V(0,.3,0)),V(cos(a)*u,rnd(4.4,2.4),sin(a)*u),rnd(.026,.012),.12+.025*lv('spr'),3)}if(s.t<=0){burst(s.m.position,V(0,1,0),16);splatS(.8);level.remove(s.m);sprs.splice(i,1)}}}
-const JOBS=[r=>({t:`Ruin the ${r.ruin.map(n=>n.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase())).join(' and the ')}`,ok:r.ruin.every(n=>objs.some(o=>o.name===n&&o.done))}),r=>({t:`Hit 10 different things with throws (${min(10,r.stat.hits.size)}/10)`,ok:r.stat.hits.size>=10}),r=>({t:`Find the golden loo rolls (${r.stat.rolls}/3)`,ok:r.stat.rolls>=3}),r=>({t:`Reach 50% filth within 6 minutes${r.stat.time<360?` (${floor((360-r.stat.time)/60)}:${String(floor((360-r.stat.time)%60)).padStart(2,'0')})`:' (restart the room to retry)'}`,ok:filth>=.5&&r.stat.time<360})];
+const JOBS=[r=>({t:`Ruin the ${r.ruin.map(n=>n.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase())).join(' and the ')}`,ok:r.ruin.every(n=>objs.some(o=>o.name===n&&o.done))}),r=>({t:`Hit 10 different things with throws (${min(10,r.stat.hits.size)}/10)`,ok:r.stat.hits.size>=10}),r=>({t:`Find the golden loo rolls (${r.stat.rolls}/3)`,ok:r.stat.rolls>=3}),r=>({t:`Reach 50% filth within 6 minutes${r.stat.time<360?` (${floor((360-r.stat.time)/60)}:${String(floor((360-r.stat.time)%60)).padStart(2,'0')})`:' (restart the room to retry)'}`,ok:filth>=.5&&r.stat.time<360}),r=>({t:`Pee on 8 different things (${min(8,r.stat.wet.size)}/8)`,ok:r.stat.wet.size>=8})];
 const jobsDone=i=>((S.jobs||{})[ROOMS[i].name]||[]).length;
 function jobs(){const d=((S.jobs??={})[room.name]??=[]),h=JOBS.map((f,i)=>{const j=f(room);if(j.ok&&!d.includes(i)){d.push(i);const c=Math.round(120*room.pay*st.mult());S.cash+=c;toast(`Job done! +$${c}`);ding(1);save()}return`<span class="${d.includes(i)?'d':''}">${d.includes(i)?j.t.replace(/ \(.*/,''):j.t}</span>`}).join('');if(h!==jobKey){jobKey=h;$('jobs').innerHTML=$('sjobs').innerHTML=h}}
-function load(i,title){roomI=i;room=ROOMS[i];room.won=false;room.stat={hits:new Set(),rolls:0,time:0};gen++;scene.remove(level);level.traverse(o=>{o.geometry?.dispose();o.shadow?.map?.dispose()});level=new THREE.Group();scene.add(level);objs=[];paintable=[];solids=[];bots=[];sprs=[];picks=[];burT=18;rush=0;jobKey='';drips=[];shots.forEach(s=>scene.remove(s.m));shots=[];queue.length=0;
+function load(i,title){roomI=i;room=ROOMS[i];room.won=false;room.stat={hits:new Set(),rolls:0,time:0,wet:new Set()};noPee();gen++;scene.remove(level);level.traverse(o=>{o.geometry?.dispose();o.shadow?.map?.dispose()});level=new THREE.Group();scene.add(level);objs=[];paintable=[];solids=[];bots=[];sprs=[];picks=[];burT=18;rush=0;jobKey='';drips=[];shots.forEach(s=>scene.remove(s.m));shots=[];queue.length=0;
  room.build();padLights();const nb=(room.bots||0)+(lv('bot')?1:0);
  for(let k=0;k<nb;k++){const good=k>=(room.bots||0),o=obj(good?'Hacked robot':'Cleaning robot',14,...free(.3).toArray(),0,robot,{moving:true});bots.push({o,a:rnd(6),good,run:0,t:0,seed:rnd(9)})}
  for(let k=0;k<(room.jan||0);k++){const f=free(.35),o=obj('Janitor',16,f.x,0,f.z,0,janitor,{moving:true});bots.push({o,a:rnd(6),jan:true,run:0,t:0,seed:rnd(9),stun:0})}
@@ -4975,6 +4986,29 @@ function splat(h,r,lumpy=3){stamp(1,h.p,h.p.clone().add(V(.0005,0,0)),h.n,r);if(
  if(abs(h.n.y)<.35)for(let i=0;i<min(6,r*10);i++)if(drips.length<30)drips.push({p:h.p.clone().addScaledVector(V(0,1,0).cross(h.n),rnd(r,-r)*.5).add(V(0,-r*.2,0)),n:h.n.clone(),v:rnd(.32,.1),t:rnd(4,1.5),r:rnd(.024,.012)})}
 function burst(p,n,k,s=2.4){for(let i=0;i<k;i++)bit(p.clone().addScaledVector(n,.03),V(rnd(1,-1),rnd(1.2,-.3),rnd(1,-1)).multiplyScalar(s).addScaledVector(n,s*.7),rnd(.014,.004))}
 function boom(p,r){splatS(1.6);fart(1.1,.8);shake=9;burst(p,V(0,1,0),60,5);const k=22+lv('bomb')*7;for(let i=0;i<k;i++){const y=1-2*(i+.5)/k,a=i*2.4+rnd(.5),q=Math.sqrt(1-y*y),h=cast(p,V(cos(a)*q,y,sin(a)*q),2.2+.5*lv('bomb'));if(h)splat(h,r*rnd(1,.55),1)}}
+/* pee: a stream of stretched drops, growing puddles and runs down the walls */
+const PN=90,peeM=new THREE.InstancedMesh(new THREE.SphereGeometry(1,10,8),new THREE.MeshPhysicalMaterial({color:'#ffbe00',roughness:.05,transparent:true,opacity:.88,clearcoat:1,emissive:'#a86a00',emissiveIntensity:.4}),PN),pees=[];peeM.frustumCulled=false;scene.add(peeM);
+for(let i=0;i<PN;i++){pees.push({t:0,p:V(),v:V(),s:0,w:0});peeM.setMatrixAt(i,zero)}
+let pi=0,peeT=0,blad=6,pud=null,tink=null,tinkF=null,peeSnd=0,saidDry=false;
+const drop=(p,v,s,w)=>{const d=pees[pi=(pi+1)%PN];d.p.copy(p);d.v.copy(v);d.s=s;d.w=w;d.t=1.6};
+function peeing(dt){const want=I.pee||keys.KeyQ,on=want&&blad>0;if(!want)saidDry=false;
+ if(!on||saidDry)blad=min(st.blad(),blad+dt*(.7+.2*lv('pee')));
+ else{if(!(rush>0))blad=max(0,blad-dt);if(blad<=0){saidDry=true;toast('Bladder empty! Let go for a moment')}
+  peeT+=dt;const o=V(P.x,(vr?cam.getWorldPosition(V()).y-.72:.92+P.y-P.squat*.4),P.z);o.x+=fwd.x*.22;o.z+=fwd.z*.22;
+  const sp=5.6+.55*lv('pee'),h=cast(eye,fwd,9),to=h?h.p.clone():eye.clone().addScaledVector(fwd,6),d=to.sub(o),T=d.length()/sp,v=d.normalize().multiplyScalar(sp);v.y+=4.5*G()*min(T,1.1);
+  while(peeT>.018){peeT-=.018;drop(o.clone().addScaledVector(v,rnd(.018)),v.clone().add(V(rnd(.12,-.12),rnd(.12,-.12),rnd(.12,-.12))),.011+.0012*lv('pee'),1)}}
+ peeSnd=max(0,peeSnd-dt*5);if(AC&&!tink){const s=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=rnd(1,-1)*(.5+.5*sin(i*.004)*sin(i*.0131));s.buffer=b;s.loop=true;tinkF=AC.createBiquadFilter();tinkF.type='bandpass';tinkF.Q.value=1.1;tink=AC.createGain();tink.gain.value=0;s.connect(tinkF).connect(tink).connect(master);s.start()}
+ if(tink){tink.gain.setTargetAtTime(peeSnd*.28,AC.currentTime,.04);tinkF.frequency.setTargetAtTime(1900+rnd(900),AC.currentTime,.05)}
+ for(let i=0;i<PN;i++){const b=pees[i];if(b.t<=0)continue;b.t-=dt;const sp=b.v.length(),dir=b.v.clone().divideScalar(sp||1);
+  if(b.w){const h=cast(b.p,dir,sp*dt+.02);if(h){b.t=0;peeSnd=1;room.stat.wet.add(h.o);const R=.055+.009*lv('pee');
+   if(h.n.y>.75&&!h.o.moving){if(pud&&pud.o===h.o&&abs(pud.p.y-h.p.y)<.02&&pud.p.distanceTo(h.p)<pud.r+.05){pud.r=min(.55,pud.r+.0035);pud.p.lerp(h.p,.04)}else pud={p:h.p.clone(),r:R*1.3,o:h.o,s:rnd(50)};stamp(4,pud.p,pud.p.clone().add(V(.0005,0,0)),h.n,pud.r,{seed:pud.s,load:clamp(.45+pud.r*1.4,0,1)})}
+   else{stamp(4,h.p,h.p.clone().add(V(.0005,0,0)),h.n,R*rnd(1.3,.8),{load:.6});if(abs(h.n.y)<.5&&!h.o.moving&&random()<.16&&drips.length<34)drips.push({pee:true,p:h.p.clone().addScaledVector(V(0,1,0).cross(h.n),rnd(R,-R)),n:h.n.clone(),v:rnd(.75,.35),t:rnd(3.5,1.5),r:rnd(.022,.012)})}
+   if(random()<.45)drop(h.p.clone().addScaledVector(h.n,.02),h.n.clone().multiplyScalar(rnd(1.3,.5)).add(V(rnd(.8,-.8),rnd(.7),rnd(.8,-.8))),rnd(.006,.003),0);
+   const j=bots.find(q=>q.o===h.o);if(j?.jan&&!j.good&&!(j.stun>0)){j.stun=2.5;toast('The janitor is soaked!')}}}
+  b.p.addScaledVector(b.v,dt);b.v.y-=9*G()*dt;if(b.p.y<-.1)b.t=0;
+  if(b.t>0){q4.setFromUnitVectors(V(0,1,0),dir);peeM.setMatrixAt(i,m4.compose(b.p,q4,V(b.s,b.w?max(b.s,sp*.0125):b.s,b.s)))}else peeM.setMatrixAt(i,zero)}
+ peeM.instanceMatrix.needsUpdate=true}
+const noPee=()=>{blad=st.blad();pud=null;for(let i=0;i<PN;i++){pees[i].t=0;peeM.setMatrixAt(i,zero)}peeM.instanceMatrix.needsUpdate=true};
 let hoseT=0;
 function world(dt,t){
  if(I.use&&tool==='hose'&&gut>0){hoseT+=dt;const every=.03;while(hoseT>every){hoseT-=every;if(!(rush>0))gut=max(0,gut-.085);const o=(vr?V(0,-.045,-.3):V(.16,-.17,-.75)).applyMatrix4(aimM),aim=eye.clone().addScaledVector(fwd,5).sub(o).normalize();bit(o,aim.multiplyScalar(11).add(V(rnd(.45,-.45),rnd(.7,.2),rnd(.45,-.45))),rnd(.026,.012),.11+.03*lv('hose'),2.5)}
@@ -4986,7 +5020,7 @@ function world(dt,t){
   if(b.paint){const h=cast(b.p,b.v.clone().normalize(),l+.02);if(h){stamp(1,h.p,h.p.clone().add(V(.0005,0,0)),h.n,b.paint*rnd(1.5,.8));if(random()<.2)splatS(.25);if(random()<.25)burst(h.p,h.n,2,1.5);if(random()<.12&&abs(h.n.y)<.3&&drips.length<30)drips.push({p:h.p.clone(),n:h.n,v:rnd(.4,.15),t:rnd(4,1),r:rnd(.022,.012)});b.t=0}}
   else if(b.p.y<.01)b.t=0;
   b.p.addScaledVector(b.v,dt);b.v.y-=9*G()*dt;bitM.setMatrixAt(i,b.t>0?m4.compose(b.p,q4.identity(),V(b.s,b.s*1.2,b.s)):zero)}bitM.instanceMatrix.needsUpdate=true;
- for(let i=drips.length;i--;){const d=drips[i],o=d.p.clone();d.t-=dt;d.acc=(d.acc||0)+dt;if(d.acc>.05){d.p.y-=d.v*d.acc*min(1,d.t);d.acc=0;stamp(3,o,d.p,d.n,d.r)}if(d.t<=0||d.p.y<.01)drips.splice(i,1)}
+ for(let i=drips.length;i--;){const d=drips[i],o=d.p.clone();d.t-=dt;d.acc=(d.acc||0)+dt;if(d.acc>.05){d.p.y-=d.v*d.acc*min(1,d.t);d.acc=0;stamp(d.pee?4:3,o,d.p,d.n,d.r,{load:.6})}if(d.t<=0||d.p.y<.01)drips.splice(i,1)}
  for(const b of bots){const g=b.o.group;let sp=b.jan?.75:b.good?.5+.2*lv('bot'):.42;
   if(b.jan){if(!b.good&&b.o.cov>.5){b.good=true;b.stun=0;toast('The janitor quit and joined you!');fart(1)}
    if(b.stun>0){b.stun-=dt;g.rotation.z=sin(t*24)*.09;sp=0}else{g.rotation.z=0;b.seek=(b.seek||0)-dt;if(b.seek<0){b.seek=rnd(4,2);const l=!b.good&&lp[floor(rnd(LUMP))];b.goal=l?l.clone():null}
@@ -5026,7 +5060,7 @@ $('tools').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.t)
 function pick(t){if(t&&owned(t)){tool=t;prev=null;I.use=false;drawTools()}}
 function drawShop(){vrDirty=true;jobs();$('retire').hidden=!S.fin;$('scash').textContent=money(S.cash);
  $('ups').innerHTML=UPS.map(u=>{const l=lv(u.id),m=l>=u.max;return`<button id="u-${u.id}" data-u="${u.id}" ${m||S.cash<price(u)?'disabled':''}><span class="t"><span>${u.name}</span><span class="c">${m?'Maxed':money(price(u))}</span></span><small>${u.txt}</small><span class="pips">${'<i class="f"></i>'.repeat(l)+'<i></i>'.repeat(u.max-l)}</span></button>`}).join('');
- $('rooms').innerHTML=ROOMS.map((r,i)=>`<button id="r-${i}" data-r="${i}" ${i>=S.open?'disabled':''} aria-current="${i===roomI}"><span>${r.name}</span><small>${i>=S.open?`Locked. Fill the filth bar in the ${ROOMS[i-1].name.toLowerCase()} first.`:i===roomI?`You are here. ${floor(filth*100)}% filthy.`:`Pays ${r.pay} times the bathroom rate. Starts clean.`}</small>${i<S.open?`<small>${jobsDone(i)} of 4 jobs done</small>`:''}</button>`).join('');
+ $('rooms').innerHTML=ROOMS.map((r,i)=>`<button id="r-${i}" data-r="${i}" ${i>=S.open?'disabled':''} aria-current="${i===roomI}"><span>${r.name}</span><small>${i>=S.open?`Locked. Fill the filth bar in the ${ROOMS[i-1].name.toLowerCase()} first.`:i===roomI?`You are here. ${floor(filth*100)}% filthy.`:`Pays ${r.pay} times the bathroom rate. Starts clean.`}</small>${i<S.open?`<small>${jobsDone(i)} of 5 jobs done</small>`:''}</button>`).join('');
  $('snd').textContent='Sound: '+(S.mute?'off':'on')}
 const buy=id=>{const u=UPS.find(q=>q.id===id),c=price(u);if(S.cash<c||lv(u.id)>=u.max)return;S.cash-=c;S.up[u.id]=lv(u.id)+1;gut=st.cap();apply();save();ding();
  if(u.id==='hose'||u.id==='bomb'||u.id==='spr')pick(u.id);if(u.id==='bot'&&lv('bot')===1){botNote=true}drawShop()};
@@ -5041,7 +5075,7 @@ let sure=0;$('wipe').onclick=e=>{if(!sure){sure=1;e.target.textContent='Really e
 let locked=false,canLock=!isTouch,lastLock=0;
 function lock(){if(!canLock||locked||vr)return;lastLock=performance.now();try{const p=cv.requestPointerLock();p?.catch?.(()=>{})}catch{canLock=false}}
 document.addEventListener('pointerlockchange',()=>{const was=locked;locked=document.pointerLockElement===cv;if(was&&!locked&&mode==='play')openShop()});
-function openShop(){if(mode!=='play')return;mode='shop';if(duo)duoOff();I.use=I.squat=false;for(const k in keys)keys[k]=false;prev=null;sq&&sq.gain.setTargetAtTime(0,AC.currentTime,.03);drawShop();$('shop').hidden=false;if(vr)vrShopOpen();if(locked)document.exitPointerLock();$('back').focus({preventScroll:true})}
+function openShop(){if(mode!=='play')return;mode='shop';if(duo)duoOff();I.use=I.squat=I.pee=false;if(tink)tink.gain.setTargetAtTime(0,AC.currentTime,.03);for(const k in keys)keys[k]=false;prev=null;sq&&sq.gain.setTargetAtTime(0,AC.currentTime,.03);drawShop();$('shop').hidden=false;if(vr)vrShopOpen();if(locked)document.exitPointerLock();$('back').focus({preventScroll:true})}
 function resume(){audio();$('shop').hidden=true;mode='play';if(botNote){botNote=false;if(!bots.some(b=>b.good)){toast('Your robot arrives in the next room you start')}}cv.focus({preventScroll:true});lock()}
 $('back').onclick=resume;
 const begin=()=>{if(mode!=='title')return;audio();$('title').hidden=true;$('hud').hidden=false;pen=null;load(S.open-1);cam.fov=72;size();fart(.8);resume();if(!S.cash)toast(vr?'Touch things, or hold the trigger, to smear':isTouch?'Hold Smear and drag to look':'Hold the mouse button and smear')};
@@ -5049,7 +5083,7 @@ $('play').onclick=()=>{begin();if(isTouch)goFull()};
 
 addEventListener('keydown',e=>{if(mode==='title')return;if(e.code==='KeyE'||e.code==='Tab'||e.code==='Escape'){if(mode==='shop'){if(e.code==='Tab')return;e.preventDefault();if(e.code==='KeyE'||!e.repeat)resume()}else{e.preventDefault();openShop()}return}
  if(mode!=='play')return;if(/^(Arrow|Space)/.test(e.code))e.preventDefault();keys[e.code]=true;if(e.code==='Digit1')pick('hand');if(e.code==='Digit2')pick('hose');if(e.code==='Digit3')pick('bomb');if(e.code==='KeyV')enterVR();if(e.code==='Digit4')pick('spr');if(e.code==='Space'&&!e.repeat)airJump();if(e.code==='KeyF'&&!e.repeat)hurl('turd');if(e.code==='KeyM'){S.mute=!S.mute;if(master)master.gain.value=S.mute?0:.6}});
-addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',()=>{for(const k in keys)keys[k]=false;I.use=false});
+addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',()=>{for(const k in keys)keys[k]=false;I.use=I.pee=false});
 const look=(x,y,k=.0021)=>{P.yaw-=x*k;P.pitch=clamp(P.pitch-y*k,-1.5,1.5)};
 const act=()=>{if(tool==='bomb'||tool==='spr')hurl(tool);else{if(gut<=0)toast('Empty! '+refill());I.use=true}};
 let dragging=false;
@@ -5068,7 +5102,7 @@ cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||mode!=='play')
 addEventListener('pointermove',e=>{if(e.pointerId===sid)return stickMove(e.clientX,e.clientY);const p=pt[e.pointerId];if(!p||mode!=='play')return;look(e.clientX-p[0],e.clientY-p[1],.0056);p[0]=e.clientX;p[1]=e.clientY});
 const up=e=>{delete pt[e.pointerId];if(e.pointerId===sid)stickEnd()};addEventListener('pointerup',up);addEventListener('pointercancel',up);
 const hold=(id,down,rel)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();audio();pt[e.pointerId]=[e.clientX,e.clientY];down()});if(rel)for(const k of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(k,rel)}; // every button also turns the view when dragged
-hold('tS',act,()=>I.use=false);hold('tT',()=>hurl('turd'));hold('tR',()=>I.squat=true,()=>I.squat=false);hold('tJ',()=>{if(P.y>.04)airJump();else I.jump=true},()=>I.jump=false);$('tB').onclick=openShop;
+hold('tS',act,()=>I.use=false);hold('tT',()=>hurl('turd'));hold('tP',()=>I.pee=true,()=>I.pee=false);hold('tR',()=>I.squat=true,()=>I.squat=false);hold('tJ',()=>{if(P.y>.04)airJump();else I.jump=true},()=>I.jump=false);$('tB').onclick=openShop;
 for(const k of['gesturestart','dblclick'])addEventListener(k,e=>e.preventDefault());
 const root=document.documentElement,goFull=()=>{if(!document.fullscreenEnabled||document.fullscreenElement)return;root.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})};
 $('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():goFull();
@@ -5087,7 +5121,7 @@ let main='right',lift=0,head0=null,vrDirty=true,sayT=0,turned=false,wT=0,rects=[
 const bySide=s=>ctl.find(c=>c.src&&c.side===s),mainC=()=>bySide(main)||ctl.find(c=>c.src);
 const headYaw=()=>{const d=cam.getWorldDirection(V());return Math.atan2(-d.x,-d.z)};
 function vrBuzz(v,ms){try{const a=mainC()?.src?.gamepad?.hapticActuators?.[0];a?.pulse?.(v,ms)}catch{}}
-function vrInput(dt){I.jx=I.jy=0;I.squat=false;I.jump=false;
+function vrInput(dt){I.jx=I.jy=0;I.squat=false;I.jump=false;I.pee=false;
  for(const o of ctl){const gp=o.src?.gamepad;if(!gp)continue;const B=i=>!!gp.buttons[i]?.pressed,now={t:B(0),g:B(1),s:B(3),a:B(4),b:B(5)},w=o.was,ax=gp.axes.length>2?gp.axes[2]:gp.axes[0]||0,ay=gp.axes.length>2?gp.axes[3]:gp.axes[1]||0;
   const p=o.c.getWorldPosition(V());if(dt>0)o.v.lerp(p.clone().sub(o.p).divideScalar(dt),.45);o.p.copy(p);
   if(now.t&&!w.t){main=o.side;audio();if(mode==='shop')vrClick(o);else if(mode==='play'){aimHand();act();o.firing=true}}
@@ -5095,7 +5129,7 @@ function vrInput(dt){I.jx=I.jy=0;I.squat=false;I.jump=false;
   if(mode==='play'){
    if(now.g&&!w.g){main=o.side;audio()}
    if(!now.g&&w.g){main=o.side;aimHand();const v=o.v.clone();hurl('turd',v.length()>.9?v.multiplyScalar(1.5+.2*lv('throw')).add(V(0,.5,0)):null)} // let go to throw
-   if(o.side==='left'){if(abs(ax)>.15)I.jx=ax;if(abs(ay)>.15)I.jy=ay;if((now.a&&!w.a)||(now.b&&!w.b)){openShop()}}
+   if(o.side==='left'){if(abs(ax)>.15)I.jx=ax;if(abs(ay)>.15)I.jy=ay;if(now.a)I.pee=true;if(now.b&&!w.b)openShop()}
    else{if(ay>.6&&abs(ax)<.6)I.squat=true;if(abs(ax)>.65){if(!turned){turned=true;P.yaw-=Math.sign(ax)*PI/6}}else if(abs(ax)<.35)turned=false;
     if(now.a&&!w.a&&P.y>.04)airJump();else if(now.a)I.jump=true;if(now.b&&!w.b){const l=TOOLS.map(q=>q[0]).filter(owned);pick(l[(l.indexOf(tool)+1)%l.length]);toast(TOOLS.find(q=>q[0]===tool)[1])}}}
   else if(mode==='shop'&&o.side==='left'&&((now.a&&!w.a)||(now.b&&!w.b)))resume();
@@ -5107,15 +5141,15 @@ function vrPlace(){ // keeps the player's body under the real head, so walking a
  rig.position.set(P.x-(c*h.x+s*h.z),P.y+lift-P.squat*.25,P.z-(-s*h.x+c*h.z));rig.rotation.set(0,P.yaw,0);rig.updateMatrixWorld(true);aimHand()}
 function vrSay(t){if(!vr&&!duo)return;const{c,g}=sayU;g.clearRect(0,0,c.width,c.height);g.font='58px "Titan One",sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=14;g.strokeStyle='#3a2010';g.strokeText(t,512,64,1000);g.fillStyle='#fff';g.fillText(t,512,64,1000);sayU.t.needsUpdate=true;sayT=2.4}
 function vrWrist(){const{c,g}=wristU,W=c.width;g.clearRect(0,0,W,320);g.fillStyle='#fbfaf6';g.beginPath();g.roundRect(0,0,W,320,36);g.fill();g.textBaseline='alphabetic';g.fillStyle='#3a2010';g.textAlign='left';g.font='bold 34px Nunito,sans-serif';g.fillText(room.name,28,54,330);g.textAlign='right';g.fillText(floor(filth*100)+'%',W-28,54);
- const bar=(y,v)=>{g.fillStyle='#e3ddd0';g.fillRect(28,y,W-56,22);g.fillStyle='#5a3316';g.fillRect(28,y,(W-56)*clamp(v,0,1),22)};bar(70,filth);g.textAlign='left';g.fillText('Bowels',28,142);bar(156,gut/st.cap());
- g.font='58px "Titan One",sans-serif';g.fillText(money(S.cash),28,248,280);g.font='bold 30px Nunito,sans-serif';g.fillStyle=rush>0?'#c02a10':'#0a63c9';g.fillText(rush>0?`Burrito rush ${ceil(rush)}`:comboX()>1?`Filth streak ×${comboX()}`:duo?'':'X or Y: upgrades',28,296);g.textAlign='right';g.fillStyle='#3a2010';g.fillText(TOOLS.find(q=>q[0]===tool)[1],W-28,248,190);wristU.t.needsUpdate=true}
+ const bar=(y,v)=>{g.fillStyle='#e3ddd0';g.fillRect(28,y,W-56,22);g.fillStyle='#5a3316';g.fillRect(28,y,(W-56)*clamp(v,0,1),22)};bar(70,filth);g.textAlign='left';g.fillText('Bowels',28,142);bar(156,gut/st.cap());g.fillStyle='#e3ddd0';g.fillRect(28,184,W-56,14);g.fillStyle='#e9b400';g.fillRect(28,184,(W-56)*clamp(blad/st.blad(),0,1),14);
+ g.font='58px "Titan One",sans-serif';g.fillText(money(S.cash),28,248,280);g.font='bold 30px Nunito,sans-serif';g.fillStyle=rush>0?'#c02a10':'#0a63c9';g.fillText(rush>0?`Burrito rush ${ceil(rush)}`:comboX()>1?`Filth streak ×${comboX()}`:duo?'':'Hold X: pee   Y: upgrades',28,296);g.textAlign='right';g.fillStyle='#3a2010';g.fillText(TOOLS.find(q=>q[0]===tool)[1],W-28,248,190);wristU.t.needsUpdate=true}
 function vrShopOpen(){const y=headYaw(),h=cam.getWorldPosition(V());shopM.position.set(h.x-sin(y)*1.35,h.y-.08,h.z-cos(y)*1.35);shopM.rotation.set(0,y,0);vrDirty=true}
 function vrShop(){vrDirty=false;const{c,g}=shopU;rects=[];g.clearRect(0,0,c.width,c.height);g.fillStyle='#fbfaf6';g.beginPath();g.roundRect(0,0,1400,1050,44);g.fill();g.textBaseline='alphabetic';g.textAlign='left';g.fillStyle='#3a2010';g.font='58px "Titan One",sans-serif';g.fillText('Upgrades',44,82);g.fillText(money(S.cash),480,82,400);
  const btn=(id,x,y,w,h,a,b,fn,o={})=>{const i=rects.length,on=hover===i&&fn;rects.push({x,y,w,h,fn});g.fillStyle=o.bg||(on?'#dbe9fb':fn?'#fff':'#f0ece2');g.beginPath();g.roundRect(x,y,w,h,16);g.fill();g.lineWidth=on?6:3;g.strokeStyle=on?'#0a63c9':'#e3ddd0';g.stroke();g.fillStyle=o.ink||(fn?'#3a2010':'#8b7a69');g.font='bold 27px Nunito,sans-serif';g.textAlign='left';g.fillText(a,x+16,y+36,w-(o.r?150:32));if(o.r){g.textAlign='right';g.fillStyle=fn?'#0a63c9':'#8b7a69';g.fillText(o.r,x+w-16,y+36);g.textAlign='left'}if(b){g.fillStyle=o.ink||'#6d5542';g.font='21px Nunito,sans-serif';g.fillText(b,x+16,y+66,w-32)}
   if(o.max)for(let k=0;k<o.max;k++){const q=(w-32)/o.max;g.fillStyle=k<o.l?'#5a3316':'#e3ddd0';g.fillRect(x+16+k*q,y+80,q-5,8)}};
  btn('go',960,28,396,72,'Keep smearing','',resume,{bg:'#0a63c9',ink:'#fff'});
  UPS.forEach((u,i)=>{const l=lv(u.id),m=l>=u.max,c=price(u);btn(u.id,44+(i%3)*441,122+floor(i/3)*108,429,98,u.name,u.txt,!m&&S.cash>=c?()=>buy(u.id):null,{r:m?'Maxed':money(c),max:u.max,l})});
- ROOMS.forEach((q,i)=>{btn('r'+i,44+(i%4)*330,680+floor(i/4)*92,318,82,q.name,i>=S.open?'Locked':i===roomI?`You are here. ${floor(filth*100)}% filthy`:`${jobsDone(i)} of 4 jobs done`,i<S.open?()=>{if(i!==roomI)load(i);resume()}:null)});
+ ROOMS.forEach((q,i)=>{btn('r'+i,44+(i%4)*330,680+floor(i/4)*92,318,82,q.name,i>=S.open?'Locked':i===roomI?`You are here. ${floor(filth*100)}% filthy`:`${jobsDone(i)} of 5 jobs done`,i<S.open?()=>{if(i!==roomI)load(i);resume()}:null)});
  g.fillStyle='#3a2010';g.font='23px Nunito,sans-serif';[...$('sjobs').children].forEach((e,i)=>{g.globalAlpha=e.className?.5:1;g.fillText((e.className?'Done: ':'Job: ')+e.textContent,44+(i%2)*660,892+floor(i/2)*32,640)});g.globalAlpha=1;
  btn('snd',44,958,300,62,'Sound: '+(S.mute?'off':'on'),'',()=>$('snd').click());btn('cl',360,958,430,62,'Clean and restart room','',()=>{load(roomI);resume()});if(S.fin)btn('ca',806,958,300,62,sure2?'Lose it all? Yes':'New career, +50%','',()=>{$('retire').click();vrDirty=true});btn('ex',1122,958,234,62,'Leave VR','',()=>xr?.end());
  shopU.t.needsUpdate=true}
@@ -5159,7 +5193,7 @@ function duoDraw(dt){if(holding&&!I.use&&performance.now()-tapS>190)act();
  const w=innerWidth/2,h=innerHeight,x=cam.position.clone();if(fr%10===0)R3.shadowMap.needsUpdate=true;cam.fov=86;cam.aspect=w/h;cam.updateProjectionMatrix();R3.setScissorTest(true);
  for(const e of[0,1]){R3.setViewport(e*w,0,w-1,h);R3.setScissor(e*w,0,w-1,h);cam.position.copy(x);cam.translateX((e-.5)*.063);cam.updateMatrixWorld();R3.render(scene,cam)}
  cam.position.copy(x);cam.updateMatrixWorld();R3.setScissorTest(false);R3.setViewport(0,0,w*2,h)}
-function vrEnd(){vr=false;xr=null;I.use=I.squat=I.jump=false;I.jx=I.jy=0;for(const m of[shopM,wristM,sayM,beam,aimDot,hand2])m.visible=false;hand.scale.set(1,1,1);rig.position.set(0,0,0);rig.rotation.set(0,0,0);rig.updateMatrixWorld(true);cam.fov=72;cam.zoom=1;cam.scale.set(1,1,1);size();if(mode==='play')openShop()}
+function vrEnd(){vr=false;xr=null;I.use=I.squat=I.jump=I.pee=false;I.jx=I.jy=0;for(const m of[shopM,wristM,sayM,beam,aimDot,hand2])m.visible=false;hand.scale.set(1,1,1);rig.position.set(0,0,0);rig.rotation.set(0,0,0);rig.updateMatrixWorld(true);cam.fov=72;cam.zoom=1;cam.scale.set(1,1,1);size();if(mode==='play')openShop()}
 const vrBtns=document.querySelectorAll('.vrgo');vrBtns.forEach(b=>b.onclick=enterVR);
 /* ───────── loop ───────── */
 let last=performance.now(),mT=0,uiT=0,slow=0,fr=0,fartT=0,shown=0;
@@ -5167,17 +5201,17 @@ function tick(now){const raw=(now-last)/1000,dt=min(.05,raw);last=now;fr++;const
  if(mode==='title'){const a=innerWidth/innerHeight;cam.fov=clamp(58/min(1.4,a)*1.15,48,88);cam.updateProjectionMatrix();const s=calm?0:sin(t*.25)*.12;cam.position.set(.42+s,1.5,1.72);cam.lookAt(.32,1.22,-2.2);cam.updateMatrixWorld();aimCam();titleTick(dt);world(dt,t)}
  if(mode==='play'){move(dt);const sqt=I.squat||keys.KeyR;P.squat+=((sqt?1:0)-P.squat)*(1-Math.exp(-dt*9));const cap=st.cap(),full=gut>=cap;if(!(I.use&&(tool==='hand'||tool==='hose'))||sqt)gut=min(cap,gut+st.regen()*dt*(sqt?7:duo?3:1));
   if(sqt&&!full){I.use=false;fartT-=dt;if(fartT<0){fartT=rnd(.75,.3);fart(rnd(.55,.2),.45)}}
-  shake*=Math.exp(-dt*7);place();smear(dt);pickups(dt,t);world(dt,t);room.stat.time+=dt;heatT-=dt;if(heatT<0)heat=max(0,heat-dt*22);
+  shake*=Math.exp(-dt*7);place();smear(dt);pickups(dt,t);peeing(dt);world(dt,t);room.stat.time+=dt;heatT-=dt;if(heatT<0)heat=max(0,heat-dt*22);
   mT+=dt;if(mT>.3){mT=0;measure()}}
  glovePose(dt);flush();
  if(vr){vrTick(dt);if(fr%(headset?30:4)===0)R3.shadowMap.needsUpdate=true;R3.render(scene,cam)}
  else if(duo)duoDraw(dt);
  else if(mode!=='shop'||fr%6===0){if(fr%(Q>1?10:3)===0)R3.shadowMap.needsUpdate=true;Q<3?comp.render(dt):R3.render(scene,cam)}
- uiT+=dt;if(uiT>.08&&mode==='play'){uiT=0;shown+=(S.cash-shown)*.35;if(abs(S.cash-shown)<1)shown=S.cash;$('cash').textContent=money(shown);$('rpct').textContent=floor(filth*100)+'%';$('rbar').style.transform=`scaleX(${filth})`;const c=st.cap();$('gbar').style.transform=`scaleX(${gut/c})`;$('gtxt').textContent=gut<=.05?'Empty':Math.round(gut/c*100)+'%';const x=comboX();$('combo').textContent=x>1?`Filth streak ×${x}`:'';jobs();$('rush').textContent=rush>0?`Burrito rush ${ceil(rush)}`:'';$('cross').className=lastHit?'on':''}
+ uiT+=dt;if(uiT>.08&&mode==='play'){uiT=0;shown+=(S.cash-shown)*.35;if(abs(S.cash-shown)<1)shown=S.cash;$('cash').textContent=money(shown);$('rpct').textContent=floor(filth*100)+'%';$('rbar').style.transform=`scaleX(${filth})`;const c=st.cap();$('gbar').style.transform=`scaleX(${gut/c})`;const pb=blad/st.blad();$('pbar').style.transform=`scaleX(${pb})`;$('ptxt').textContent=pb<.02?'Empty':Math.round(pb*100)+'%';$('gtxt').textContent=gut<=.05?'Empty':Math.round(gut/c*100)+'%';const x=comboX();$('combo').textContent=x>1?`Filth streak ×${x}`:'';jobs();$('rush').textContent=rush>0?`Burrito rush ${ceil(rush)}`:'';$('cross').className=lastHit?'on':''}
  if(!vr&&!duo&&!document.hidden&&mode==='play'&&raw<.5){slow=slow*.97+raw*1000*.03;if(slow>25&&Q<3&&now-qAt>3500){Q++;qAt=now;slow=12;size()}}}
 let qAt=performance.now();
 apply();load(0);titleShow();size();
-window.smear={get vr(){return vr},rig,cam,shopM,get tool(){return tool},get rects(){return rects},hand,get bots(){return bots},get picks(){return picks},get rush(){return rush},set rush(v){rush=v},get room(){return room},get sprs(){return sprs},P,I,S,st,load,hurl,pick,stamp,atlas,get objs(){return objs},get filth(){return filth},get gut(){return gut},set gut(v){gut=v},get mode(){return mode},setQ(q){Q=q;size();qAt=1e12},step(n,ms=16){for(let i=0;i<n;i++)tick(last+ms)},hold(){R3.setAnimationLoop(null)},apply,openShop,resume,drawShop,info:R3.info};
+window.smear={get vr(){return vr},rig,cam,shopM,get tool(){return tool},get rects(){return rects},hand,get bots(){return bots},get picks(){return picks},get rush(){return rush},set rush(v){rush=v},get room(){return room},get sprs(){return sprs},P,I,S,st,load,hurl,pick,stamp,atlas,get objs(){return objs},get filth(){return filth},get blad(){return blad},get drips(){return drips.length},get gut(){return gut},set gut(v){gut=v},get mode(){return mode},setQ(q){Q=q;size();qAt=1e12},step(n,ms=16){for(let i=0;i<n;i++)tick(last+ms)},hold(){R3.setAnimationLoop(null)},apply,openShop,resume,drawShop,info:R3.info};
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();R3.setAnimationLoop(null);boot.done=false;boot.low=false;$('title').hidden=false;$('hud').hidden=$('shop').hidden=true;boot.fail('the graphics chip ran out of room')});
 boot.say('Preparing graphics…');await pause();
 {const o=R3.getRenderTarget();R3.setRenderTarget(Q<3?comp.renderTarget1:null);const c=R3.compileAsync(scene,cam);R3.setRenderTarget(o);await Promise.race([c,new Promise(k=>setTimeout(k,30000))])}
